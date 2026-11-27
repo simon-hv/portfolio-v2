@@ -1,14 +1,34 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import lovelistPreview from "@/assets/work/lovelist.jpg";
 import SectionHeading from "@/components/SectionHeading.astro";
 
+type Project = {
+  company: string;
+  title: string;
+  description: string;
+  stack: string;
+  // Optional screenshot, shown next to the cursor on hover and inline on touch screens.
+  preview?: ImageMetadata;
+};
+
 // Descriptions are trusted static strings and may contain links.
-const projects = [
+const projects: Project[] = [
   {
     company: "Crew",
     title: "Semantic candidate search",
     description:
       "Vector search on pgvector embeddings, used daily by all recruiters to source candidates for open positions.",
     stack: "pgvector · PostgreSQL · Fastify",
+  },
+  {
+    company: "Side project",
+    title: "LoveList",
+    description:
+      '<a href="https://lovelist.fr/" target="_blank" rel="noopener noreferrer">A free gift-list app</a> for births, weddings and birthdays. Paste a link from any shop and a Python scraper fills in the product. Built and run end to end, ~100 daily active users.',
+    stack: "Next.js · Supabase · Python",
+    preview: lovelistPreview,
   },
   {
     company: "Crew",
@@ -51,9 +71,9 @@ const projects = [
     </SectionHeading>
   </div>
 
-  <ul>
+  <ul class="work-list relative">
     {
-      projects.map(({ company, title, description, stack }, i) => (
+      projects.map(({ company, title, description, stack, preview }, i) => (
         <li class="reveal" style={`--i: ${Math.min(i, 3)}`}>
           <div class="group grid items-baseline gap-x-8 gap-y-2 border-t border-border py-7 lg:grid-cols-[10rem_minmax(0,1.1fr)_minmax(0,1.3fr)_14rem]">
             <span class="font-mono text-[0.8125rem] text-muted-foreground">
@@ -69,9 +89,84 @@ const projects = [
             <span class="font-mono text-xs text-foreground/80 lg:text-right">
               {stack}
             </span>
+            {preview && (
+              <figure class="work-preview overflow-hidden rounded-lg border border-border bg-secondary shadow-2xl">
+                <Image
+                  src={preview}
+                  alt={`Screenshot of ${title}`}
+                  widths={[400, 800]}
+                  sizes="(hover: hover) and (min-width: 1024px) 400px, 100vw"
+                  class="block h-auto w-full"
+                />
+              </figure>
+            )}
           </div>
         </li>
       ))
     }
   </ul>
 </section>
+
+<style>
+  /* Touch screens and small viewports: the screenshot sits under the row. */
+  .work-preview {
+    grid-column: 1 / -1;
+    margin-top: 0.75rem;
+    max-width: 32rem;
+  }
+
+  /* Mouse on desktop: the screenshot floats next to the cursor while a row is hovered. */
+  @media (hover: hover) and (min-width: 1024px) {
+    .work-preview {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      width: 25rem;
+      margin: 0;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(
+          var(--preview-x, 0px),
+          calc(var(--preview-y, 0px) - 50%),
+          0
+        )
+        scale(0.94);
+      transition:
+        opacity 0.25s ease-out,
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    li:hover .work-preview {
+      opacity: 1;
+      transform: translate3d(
+          var(--preview-x, 0px),
+          calc(var(--preview-y, 0px) - 50%),
+          0
+        )
+        scale(1);
+    }
+    /* Step aside while the pointer is on the description, so its text and links stay readable and clickable. */
+    li:hover:has(p:hover) .work-preview {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  // Feeds the cursor position, relative to the list, to the hover preview.
+  // In the right half of the list the preview flips to the left of the cursor.
+  const GAP = 24;
+  document.querySelectorAll<HTMLElement>(".work-list").forEach((list) => {
+    list.addEventListener("pointermove", (event) => {
+      const rect = list.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const preview = (event.target as Element)
+        .closest("li")
+        ?.querySelector(".work-preview");
+      const width = preview?.getBoundingClientRect().width ?? 0;
+      const left = x > rect.width / 2 ? x - width - GAP : x + GAP;
+      list.style.setProperty("--preview-x", `${left}px`);
+      list.style.setProperty("--preview-y", `${event.clientY - rect.top}px`);
+    });
+  });
+</script>
