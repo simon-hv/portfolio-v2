@@ -21,25 +21,34 @@ export const resumeEn: ResumeData = {
     title: "Skills",
     categories: [
       {
-        label: "Frontend",
-        items: ["React", "TypeScript", "Next.js", "Angular", "Redux"],
+        label: "Backend",
+        items: ["Node.js", "TypeScript", "Fastify", "Express", "PostgreSQL"],
       },
       {
-        label: "Backend",
-        items: ["Node.js", "Fastify", "Express", "GraphQL", "PostgreSQL"],
+        label: "Infra",
+        items: ["GCP", "AWS", "Terraform", "Docker", "Pub/Sub", "Datadog"],
       },
-      { label: "Infra", items: ["AWS", "GCP", "Terraform", "Docker", "CI/CD"] },
       {
         label: "AI",
-        items: ["LLM/RAG", "AI agents", "pgvector", "Mastra", "AI SDK"],
+        items: ["LLM/RAG", "pgvector", "Mastra", "AI SDK", "Claude Code"],
+      },
+      {
+        label: "Frontend",
+        items: ["React", "Next.js", "Angular"],
       },
     ],
   },
   languages: {
     title: "Languages",
     items: [
-      { name: "French", level: "Native" },
-      { name: "English", level: "Professional" },
+      {
+        name: "French",
+        level: "Native",
+      },
+      {
+        name: "English",
+        level: "Professional",
+      },
     ],
   },
   education: {
@@ -61,7 +70,7 @@ export const resumeEn: ResumeData = {
     name: "Simon Haïoun-Viet",
     role: "Senior Fullstack Developer · Product Engineer",
     summary:
-      "10 years of web development, mostly with TypeScript, React and Node.js. At Crew (YC S21), I build the UI, the API and the AI features. Former tech lead (2 years at Hawk).",
+      "10 years of web development in TypeScript. At Crew (YC S21): API, AI and front end. Before: Welcome to the Jungle, Tech Lead at Hawk.",
   },
   experience: {
     title: "Experience",
@@ -71,14 +80,15 @@ export const resumeEn: ResumeData = {
         company: "Crew",
         period: "Mar 2025 - Present",
         description:
-          "<strong>YC-backed startup (S21)</strong>, early stage. CRM for recruitment agencies.<br />Versatile: frontend, backend, infrastructure, AI, user research.",
+          "<strong>YC-backed startup (S21)</strong>, CRM for recruiters. Team of 3.",
         achievements: [
-          "Owned features end-to-end, from user research and UI (Next.js 15) to API and deployment",
-          "Shipped AI features: RAG pipeline (pgvector), notetaker with auto-summaries, CRM enrichment agents (Mastra)",
-          "Built the Node.js/Fastify API from scratch, GCP infra with Terraform, Datadog observability",
+          "Built the Node.js/Fastify API from scratch in TypeScript, with event-driven async processing (Pub/Sub)",
+          "Semantic search on PostgreSQL/pgvector, up to 100k candidates per client; AI notetaker saving ~30 min per call",
+          "Built all new front-end features (Next.js 15)",
+          "GCP infra in Terraform, Datadog observability",
         ],
         stack:
-          "Next.js, React, TypeScript, Node.js, Fastify, PostgreSQL, pgvector",
+          "Node.js, TypeScript, Fastify, PostgreSQL, GCP, Next.js, Claude Code",
       },
       {
         role: "Frontend Developer",
@@ -87,34 +97,46 @@ export const resumeEn: ResumeData = {
         description:
           "Leading job board in France, <strong>2M+ visitors/month</strong>.",
         achievements: [
-          "Redesigned homepage and job listing page (most viewed pages)",
-          "Contributed to Welcome UI, the open-source design system",
+          "Homepage and job page redesigns; contributions to Welcome UI",
         ],
-        stack: "React, TypeScript, Node.js, GraphQL, AWS, Docker",
+        stack: "React, TypeScript, GraphQL, Docker",
       },
       {
         role: "Frontend Developer → Tech Lead",
         company: "Hawk",
         period: "Feb 2017 - May 2023",
         description:
-          "DSP (programmatic advertising), <strong>6 years</strong> including 2 as Tech Lead.",
+          "Adtech (DSP). <strong>Tech Lead</strong> of the front-end team (6 devs), 2021-2023.",
         achievements: [
-          "Led the AngularJS to Angular 2+ migration of the main product",
-          "Built React app for ad creative generation",
-          "Developed Node.js APIs, AWS/Terraform infrastructure",
-          "Mentored developers, ran code reviews and raised testing standards",
+          "AngularJS → Angular 2+ migration, code reviews, testing, mentoring",
+          "React app built from scratch for creating ad creatives",
+          "Node.js business APIs, PostgreSQL data modeling and migrations",
+          "AWS infrastructure in Terraform (EC2/ALB, Lambda, S3, CloudFront)",
         ],
-        stack: "Angular, React, TypeScript, Redux, RxJS, Node.js, AWS",
+        stack:
+          "React, Node.js, TypeScript, PostgreSQL, AWS, Terraform, Angular",
       },
       {
         role: "Fullstack Developer",
         company: "CGI",
         period: "Feb 2015 - Feb 2017",
-        description: "Consulting for <strong>major French companies</strong>.",
-        achievements: [
-          "EDF customer portal, SNCF Réseau intranet, French Notaries website",
-        ],
-        stack: "AngularJS, Java, PHP, Symfony, Adobe AEM",
+        description:
+          "Consulting for major clients: EDF, SNCF Réseau, French Notaries.",
+        achievements: [],
+        stack: "Java, Spring, PHP, Symfony, AngularJS",
+      },
+    ],
+  },
+  projects: {
+    title: "Side project",
+    items: [
+      {
+        name: "LoveList · lovelist.fr",
+        url: "https://lovelist.fr",
+        period: "2026",
+        description:
+          "AI-native gift-list app I built and run on my own: <strong>500&nbsp;sign-ups</strong>, 400+&nbsp;lists. Python scraper and AI gift suggestions.",
+        stack: "Next.js, Supabase, PostgreSQL, Python, Claude Code",
       },
     ],
   },

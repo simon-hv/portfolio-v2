@@ -10,6 +10,7 @@ interface Props {
 const { data } = Astro.props;
 const altLang = data.lang === "fr" ? "en" : "fr";
 const altLangLabel = data.lang === "fr" ? "EN" : "FR";
+const stackLabel = data.lang === "fr" ? "Stack :" : "Stack:";
 ---
 
 <!doctype html>
@@ -301,7 +302,7 @@ const altLangLabel = data.lang === "fr" ? "EN" : "FR";
       <!-- Main content -->
       <main class="p-7">
         <!-- Header -->
-        <header class="mb-6">
+        <header class="mb-[0.9rem]">
           <h1 class="text-3xl font-bold text-[var(--resume-main-heading)]">{data.header.name}</h1>
           <p class="mt-1 text-lg font-medium leading-normal text-[var(--resume-main-text-muted)]">
             {data.header.role}
@@ -314,12 +315,12 @@ const altLangLabel = data.lang === "fr" ? "EN" : "FR";
         <!-- Experience -->
         <section>
           <h2
-            class="mb-5 border-b-2 border-[var(--resume-main-accent)] pb-2 text-sm font-bold uppercase tracking-widest text-[var(--resume-main-heading)]"
+            class="mb-4 border-b-2 border-[var(--resume-main-accent)] pb-2 text-sm font-bold uppercase tracking-widest text-[var(--resume-main-heading)]"
           >
             {data.experience.title}
           </h2>
 
-          <div class="space-y-6">
+          <div class="space-y-[0.8rem]">
             {
               data.experience.items.map((exp) => (
                 <article>
@@ -340,19 +341,81 @@ const altLangLabel = data.lang === "fr" ? "EN" : "FR";
                     class="mt-2 text-sm text-[var(--resume-main-text)]"
                     set:html={exp.description}
                   />
-                  <ul class="mt-2 space-y-1 text-sm text-[var(--resume-main-text)]">
-                    {exp.achievements.map((achievement) => (
-                      <li>• {achievement}</li>
-                    ))}
-                  </ul>
-                  <p class="mt-1.5 text-sm text-[var(--resume-main-text)]">
-                    <strong>Stack :</strong> {exp.stack}
+                  {exp.achievements.length === 1 && (
+                    <p class="mt-1 text-sm text-[var(--resume-main-text)]">
+                      {exp.achievements[0]}
+                    </p>
+                  )}
+                  {exp.achievements.length > 1 && (
+                    <ul class="mt-2 space-y-[0.15rem] text-sm text-[var(--resume-main-text)]">
+                      {exp.achievements.map((achievement) => (
+                        <li>• {achievement}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <p class="mt-1 text-sm text-[var(--resume-main-text)]">
+                    <strong>{stackLabel}</strong> {exp.stack}
                   </p>
                 </article>
               ))
             }
           </div>
         </section>
+
+        <!-- Projects -->
+        {
+          data.projects && data.projects.items.length > 0 && (
+            <section class="mt-[1.25rem]">
+              <h2 class="mb-4 border-b-2 border-[var(--resume-main-accent)] pb-2 text-sm font-bold uppercase tracking-widest text-[var(--resume-main-heading)]">
+                {data.projects.title}
+              </h2>
+
+              <div class="space-y-[0.8rem]">
+                {data.projects.items.map((project) => (
+                  <article>
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <h3 class="text-base font-bold text-[var(--resume-main-heading)]">
+                          {project.url ? (
+                            <a
+                              href={project.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="hover:underline"
+                            >
+                              {project.name}
+                            </a>
+                          ) : (
+                            project.name
+                          )}
+                        </h3>
+                        {project.subtitle && (
+                          <p class="text-sm font-medium text-[var(--resume-main-text-muted)]">
+                            {project.subtitle}
+                          </p>
+                        )}
+                      </div>
+                      {project.period && (
+                        <span class="text-xs font-medium text-[var(--resume-main-text-muted)]">
+                          {project.period}
+                        </span>
+                      )}
+                    </div>
+                    <p
+                      class="mt-2 text-sm text-[var(--resume-main-text)]"
+                      set:html={project.description}
+                    />
+                    {project.stack && (
+                      <p class="mt-1 text-sm text-[var(--resume-main-text)]">
+                        <strong>{stackLabel}</strong> {project.stack}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )
+        }
       </main>
     </div>
   </body>

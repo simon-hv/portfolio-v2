@@ -53,4 +53,15 @@ export interface ResumeData {
       stack: string;
     }[];
   };
+  projects?: {
+    title: string;
+    items: {
+      name: string;
+      url?: string;
+      subtitle?: string;
+      period?: string;
+      description: string;
+      stack?: string;
+    }[];
+  };
 }
