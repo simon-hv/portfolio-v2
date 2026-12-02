@@ -83,7 +83,7 @@ export const resumeEn: ResumeData = {
           "<strong>YC-backed startup (S21)</strong>, CRM for recruiters. Team of 3.",
         achievements: [
           "Built the Node.js/Fastify API from scratch in TypeScript, with event-driven async processing (Pub/Sub)",
-          "Semantic search on PostgreSQL/pgvector, up to 100k candidates per client; AI notetaker saving ~30 min per call",
+          "Semantic search on PostgreSQL/pgvector with SSE streaming, up to 100k candidates per client; AI notetaker saving ~30 min per call",
           "Built all new front-end features (Next.js 15)",
           "GCP infra in Terraform, Datadog observability",
         ],
@@ -136,7 +136,7 @@ export const resumeEn: ResumeData = {
         period: "2026",
         description:
           "AI-native gift-list app I built and run on my own: <strong>500&nbsp;sign-ups</strong>, 400+&nbsp;lists. Python scraper and AI gift suggestions.",
-        stack: "Next.js, Supabase, PostgreSQL, Python, Claude Code",
+        stack: "Next.js, Supabase, PostgreSQL, Python, Jev, Claude Code",
       },
     ],
   },

@@ -19,15 +19,15 @@ const projects: Project[] = [
     company: "Crew",
     title: "Semantic candidate search",
     description:
-      "Vector search on pgvector embeddings, used daily by all recruiters to source candidates for open positions.",
-    stack: "pgvector · PostgreSQL · Fastify",
+      "Vector search on pgvector embeddings, with results streamed to the frontend over SSE. Used daily by all recruiters to source candidates for open positions.",
+    stack: "pgvector · Fastify · Next.js",
   },
   {
     company: "Side project",
     title: "LoveList",
     description:
-      '<a href="https://lovelist.fr/" target="_blank" rel="noopener noreferrer">A free gift-list app</a> for births, weddings and birthdays. Paste a link from any shop and a Python scraper fills in the product. Built and run end to end, ~8,000 visitors since launch.',
-    stack: "Next.js · Supabase · Python",
+      '<a href="https://lovelist.fr/" target="_blank" rel="noopener noreferrer">A free gift-list app</a> for births, weddings and birthdays. Paste a link from any shop and a Python scraper fills in the product.<br />AI classification with Jev reads each list to suggest relevant gifts, and sorts partner product catalogues so every gift gets a category and an age range. Built and run end to end: 500 sign-ups and 400+ lists so far.',
+    stack: "Next.js · Python · Jev",
     preview: lovelistPreview,
   },
   {
@@ -75,7 +75,7 @@ const projects: Project[] = [
     {
       projects.map(({ company, title, description, stack, preview }, i) => (
         <li class="reveal" style={`--i: ${Math.min(i, 3)}`}>
-          <div class="group grid items-baseline gap-x-8 gap-y-2 border-t border-border py-7 lg:grid-cols-[10rem_minmax(0,1.1fr)_minmax(0,1.3fr)_14rem]">
+          <div class="group grid items-baseline gap-x-8 gap-y-2 border-t border-border py-7 lg:grid-cols-[10rem_minmax(0,1.1fr)_minmax(0,1.3fr)_16rem]">
             <span class="font-mono text-[0.8125rem] text-muted-foreground">
               {company}
             </span>
@@ -86,7 +86,7 @@ const projects: Project[] = [
               class="text-[0.9375rem] leading-normal text-muted-foreground"
               set:html={description}
             />
-            <span class="font-mono text-xs text-foreground/80 lg:text-right">
+            <span class="font-mono text-xs text-foreground/80 lg:whitespace-nowrap lg:text-right">
               {stack}
             </span>
             {preview && (
