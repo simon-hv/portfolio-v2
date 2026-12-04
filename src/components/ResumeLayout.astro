@@ -1,5 +1,10 @@
 ---
-import "@fontsource-variable/inter";
+// Static (non-variable) Inter: Chrome embeds variable fonts as Type 3 in PDFs,
+// which text extractors (ATS) read poorly (lost dashes, wrong apostrophes).
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
 import "@/styles/globals.css";
 import type { ResumeData } from "@/data/resume/types";
 
@@ -75,6 +80,10 @@ const stackLabel = data.lang === "fr" ? "Stack :" : "Stack:";
         }
       }
 
+      .resume-font {
+        font-family: "Inter", system-ui, sans-serif;
+      }
+
       a:focus-visible,
       button:focus-visible {
         outline: 2px solid var(--resume-main-accent);
@@ -82,7 +91,7 @@ const stackLabel = data.lang === "fr" ? "Stack :" : "Stack:";
       }
     </style>
   </head>
-  <body class="bg-zinc-200 font-sans text-zinc-800 antialiased">
+  <body class="resume-font bg-zinc-200 text-zinc-800 antialiased">
     <!-- Print button -->
     <div class="no-print fixed right-4 top-4 z-50 flex gap-2">
       <a
@@ -109,8 +118,128 @@ const stackLabel = data.lang === "fr" ? "Stack :" : "Stack:";
     <div
       class="resume-container mx-auto my-8 grid h-[297mm] w-[210mm] grid-cols-[70mm_1fr] overflow-hidden bg-white shadow-xl print:my-0 print:shadow-none"
     >
+      <!-- Main content comes first in the DOM so text extractors (ATS) read the
+           name before the sidebar; the grid still places it on the right. -->
+      <main class="col-start-2 row-start-1 p-7">
+        <!-- Header -->
+        <header class="mb-[0.9rem]">
+          <h1 class="text-3xl font-bold text-[var(--resume-main-heading)]">{data.header.name}</h1>
+          <p class="mt-1 text-lg font-medium leading-normal text-[var(--resume-main-text-muted)]">
+            {data.header.role}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--resume-main-text)]">
+            {data.header.summary}
+          </p>
+        </header>
+
+        <!-- Experience -->
+        <section>
+          <h2
+            class="mb-4 border-b-2 border-[var(--resume-main-accent)] pb-2 text-sm font-bold uppercase tracking-widest text-[var(--resume-main-heading)]"
+          >
+            {data.experience.title}
+          </h2>
+
+          <div class="space-y-[0.8rem]">
+            {
+              data.experience.items.map((exp) => (
+                <article>
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <h3 class="text-base font-bold text-[var(--resume-main-heading)]">
+                        {exp.role}
+                      </h3>
+                      <p class="text-sm font-medium text-[var(--resume-main-text-muted)]">
+                        {exp.company}
+                      </p>
+                    </div>
+                    <span class="text-xs font-medium text-[var(--resume-main-text-muted)]">
+                      {exp.period}
+                    </span>
+                  </div>
+                  <p
+                    class="mt-2 text-sm text-[var(--resume-main-text)]"
+                    set:html={exp.description}
+                  />
+                  {exp.achievements.length === 1 && (
+                    <p class="mt-1 text-sm text-[var(--resume-main-text)]">
+                      {exp.achievements[0]}
+                    </p>
+                  )}
+                  {exp.achievements.length > 1 && (
+                    <ul class="mt-2 space-y-[0.15rem] text-sm text-[var(--resume-main-text)]">
+                      {exp.achievements.map((achievement) => (
+                        <li>• {achievement}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <p class="mt-1 text-sm text-[var(--resume-main-text)]">
+                    <strong>{stackLabel}</strong> {exp.stack}
+                  </p>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- Projects -->
+        {
+          data.projects && data.projects.items.length > 0 && (
+            <section class="mt-[1.25rem]">
+              <h2 class="mb-4 border-b-2 border-[var(--resume-main-accent)] pb-2 text-sm font-bold uppercase tracking-widest text-[var(--resume-main-heading)]">
+                {data.projects.title}
+              </h2>
+
+              <div class="space-y-[0.8rem]">
+                {data.projects.items.map((project) => (
+                  <article>
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <h3 class="text-base font-bold text-[var(--resume-main-heading)]">
+                          {project.url ? (
+                            <a
+                              href={project.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="hover:underline"
+                            >
+                              {project.name}
+                            </a>
+                          ) : (
+                            project.name
+                          )}
+                        </h3>
+                        {project.subtitle && (
+                          <p class="text-sm font-medium text-[var(--resume-main-text-muted)]">
+                            {project.subtitle}
+                          </p>
+                        )}
+                      </div>
+                      {project.period && (
+                        <span class="text-xs font-medium text-[var(--resume-main-text-muted)]">
+                          {project.period}
+                        </span>
+                      )}
+                    </div>
+                    <p
+                      class="mt-2 text-sm text-[var(--resume-main-text)]"
+                      set:html={project.description}
+                    />
+                    {project.stack && (
+                      <p class="mt-1 text-sm text-[var(--resume-main-text)]">
+                        <strong>{stackLabel}</strong> {project.stack}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </main>
+
       <!-- Sidebar -->
-      <aside class="resume-sidebar bg-[var(--resume-sidebar-bg)] p-7 text-white">
+      <aside class="resume-sidebar col-start-1 row-start-1 bg-[var(--resume-sidebar-bg)] p-7 text-white">
         <!-- Photo -->
         <div class="mb-8 flex justify-center">
           <img
@@ -228,9 +357,9 @@ const stackLabel = data.lang === "fr" ? "Stack :" : "Stack:";
                 href={`https://linkedin.com/in/${data.contact.linkedin}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[var(--resume-sidebar-text)] hover:text-white"
+                class="whitespace-nowrap text-[0.8rem] tracking-tight text-[var(--resume-sidebar-text)] hover:text-white"
               >
-                {data.contact.linkedin}
+                linkedin.com/in/{data.contact.linkedin}
               </a>
             </div>
           </div>
@@ -299,124 +428,6 @@ const stackLabel = data.lang === "fr" ? "Stack :" : "Stack:";
         </section>
       </aside>
 
-      <!-- Main content -->
-      <main class="p-7">
-        <!-- Header -->
-        <header class="mb-[0.9rem]">
-          <h1 class="text-3xl font-bold text-[var(--resume-main-heading)]">{data.header.name}</h1>
-          <p class="mt-1 text-lg font-medium leading-normal text-[var(--resume-main-text-muted)]">
-            {data.header.role}
-          </p>
-          <p class="mt-3 text-sm leading-relaxed text-[var(--resume-main-text)]">
-            {data.header.summary}
-          </p>
-        </header>
-
-        <!-- Experience -->
-        <section>
-          <h2
-            class="mb-4 border-b-2 border-[var(--resume-main-accent)] pb-2 text-sm font-bold uppercase tracking-widest text-[var(--resume-main-heading)]"
-          >
-            {data.experience.title}
-          </h2>
-
-          <div class="space-y-[0.8rem]">
-            {
-              data.experience.items.map((exp) => (
-                <article>
-                  <div class="flex items-start justify-between">
-                    <div>
-                      <h3 class="text-base font-bold text-[var(--resume-main-heading)]">
-                        {exp.role}
-                      </h3>
-                      <p class="text-sm font-medium text-[var(--resume-main-text-muted)]">
-                        {exp.company}
-                      </p>
-                    </div>
-                    <span class="text-xs font-medium text-[var(--resume-main-text-muted)]">
-                      {exp.period}
-                    </span>
-                  </div>
-                  <p
-                    class="mt-2 text-sm text-[var(--resume-main-text)]"
-                    set:html={exp.description}
-                  />
-                  {exp.achievements.length === 1 && (
-                    <p class="mt-1 text-sm text-[var(--resume-main-text)]">
-                      {exp.achievements[0]}
-                    </p>
-                  )}
-                  {exp.achievements.length > 1 && (
-                    <ul class="mt-2 space-y-[0.15rem] text-sm text-[var(--resume-main-text)]">
-                      {exp.achievements.map((achievement) => (
-                        <li>• {achievement}</li>
-                      ))}
-                    </ul>
-                  )}
-                  <p class="mt-1 text-sm text-[var(--resume-main-text)]">
-                    <strong>{stackLabel}</strong> {exp.stack}
-                  </p>
-                </article>
-              ))
-            }
-          </div>
-        </section>
-
-        <!-- Projects -->
-        {
-          data.projects && data.projects.items.length > 0 && (
-            <section class="mt-[1.25rem]">
-              <h2 class="mb-4 border-b-2 border-[var(--resume-main-accent)] pb-2 text-sm font-bold uppercase tracking-widest text-[var(--resume-main-heading)]">
-                {data.projects.title}
-              </h2>
-
-              <div class="space-y-[0.8rem]">
-                {data.projects.items.map((project) => (
-                  <article>
-                    <div class="flex items-start justify-between">
-                      <div>
-                        <h3 class="text-base font-bold text-[var(--resume-main-heading)]">
-                          {project.url ? (
-                            <a
-                              href={project.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="hover:underline"
-                            >
-                              {project.name}
-                            </a>
-                          ) : (
-                            project.name
-                          )}
-                        </h3>
-                        {project.subtitle && (
-                          <p class="text-sm font-medium text-[var(--resume-main-text-muted)]">
-                            {project.subtitle}
-                          </p>
-                        )}
-                      </div>
-                      {project.period && (
-                        <span class="text-xs font-medium text-[var(--resume-main-text-muted)]">
-                          {project.period}
-                        </span>
-                      )}
-                    </div>
-                    <p
-                      class="mt-2 text-sm text-[var(--resume-main-text)]"
-                      set:html={project.description}
-                    />
-                    {project.stack && (
-                      <p class="mt-1 text-sm text-[var(--resume-main-text)]">
-                        <strong>{stackLabel}</strong> {project.stack}
-                      </p>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </section>
-          )
-        }
-      </main>
     </div>
   </body>
 </html>
