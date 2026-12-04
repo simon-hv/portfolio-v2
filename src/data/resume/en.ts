@@ -30,7 +30,7 @@ export const resumeEn: ResumeData = {
       },
       {
         label: "AI",
-        items: ["LLM/RAG", "pgvector", "Mastra", "AI SDK", "Claude Code"],
+        items: ["LLM", "RAG", "pgvector", "Mastra", "AI SDK"],
       },
       {
         label: "Frontend",
@@ -70,7 +70,7 @@ export const resumeEn: ResumeData = {
     name: "Simon Haïoun-Viet",
     role: "Senior Fullstack Developer · Product Engineer",
     summary:
-      "10 years of web development in TypeScript. At Crew (YC S21): API, AI and front end. Before: Welcome to the Jungle, Tech Lead at Hawk.",
+      "TypeScript developer for 10+ years, comfortable across the whole stack, with a strong product mindset. I build AI into products and into my dev workflow.",
   },
   experience: {
     title: "Experience",
@@ -83,12 +83,13 @@ export const resumeEn: ResumeData = {
           "<strong>YC-backed startup (S21)</strong>, CRM for recruiters. Team of 3.",
         achievements: [
           "Built the Node.js/Fastify API from scratch in TypeScript, with event-driven async processing (Pub/Sub)",
-          "Semantic search on PostgreSQL/pgvector with SSE streaming, up to 100k candidates per client; AI notetaker saving ~30 min per call",
-          "Built all new front-end features (Next.js 15)",
+          "Semantic search on pgvector used daily by recruiters, up to 100k candidates per client, with results streamed over SSE",
+          "AI notetaker that fills the CRM after each call: ~30 min saved",
+          "Owned features from user interviews all the way to production",
           "GCP infra in Terraform, Datadog observability",
         ],
         stack:
-          "Node.js, TypeScript, Fastify, PostgreSQL, GCP, Next.js, Claude Code",
+          "Node.js, TypeScript, Fastify, PostgreSQL, Next.js, Claude Code",
       },
       {
         role: "Frontend Developer",
@@ -97,24 +98,24 @@ export const resumeEn: ResumeData = {
         description:
           "Leading job board in France, <strong>2M+ visitors/month</strong>.",
         achievements: [
-          "Homepage and job page redesigns; contributions to Welcome UI",
+          "Redesigned the homepage and the job page, both high-traffic pages",
+          "Welcome UI design system contributions; DX (hot reload, Docker)",
         ],
         stack: "React, TypeScript, GraphQL, Docker",
       },
       {
-        role: "Frontend Developer → Tech Lead",
+        role: "Frontend Developer / Tech Lead",
         company: "Hawk",
         period: "Feb 2017 - May 2023",
         description:
-          "Adtech (DSP). <strong>Tech Lead</strong> of the front-end team (6 devs), 2021-2023.",
+          "Adtech (DSP). Promoted to <strong>Tech Lead</strong> in 2021 (team of 6&nbsp;devs).",
         achievements: [
-          "AngularJS → Angular 2+ migration, code reviews, testing, mentoring",
+          "AngularJS to Angular 2+ migration, code reviews, testing, mentoring",
           "React app built from scratch for creating ad creatives",
-          "Node.js business APIs, PostgreSQL data modeling and migrations",
-          "AWS infrastructure in Terraform (EC2/ALB, Lambda, S3, CloudFront)",
+          "Node.js APIs and PostgreSQL data modeling; AWS infra in Terraform",
         ],
         stack:
-          "React, Node.js, TypeScript, PostgreSQL, AWS, Terraform, Angular",
+          "React, Node.js, TypeScript, PostgreSQL, AWS, Terraform",
       },
       {
         role: "Fullstack Developer",
@@ -135,7 +136,7 @@ export const resumeEn: ResumeData = {
         url: "https://lovelist.fr",
         period: "2026",
         description:
-          "AI-native gift-list app I built and run on my own: <strong>500&nbsp;sign-ups</strong>, 400+&nbsp;lists. Python scraper and AI gift suggestions.",
+          "Gift-list app I built and run on my own: <strong>500&nbsp;sign-ups</strong>, 400+&nbsp;lists. Python scraper and AI gift suggestions.",
         stack: "Next.js, Supabase, PostgreSQL, Python, Jev, Claude Code",
       },
     ],

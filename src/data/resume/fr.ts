@@ -30,7 +30,7 @@ export const resumeFr: ResumeData = {
       },
       {
         label: "IA",
-        items: ["LLM/RAG", "pgvector", "Mastra", "AI SDK", "Claude Code"],
+        items: ["LLM", "RAG", "pgvector", "Mastra", "AI SDK"],
       },
       {
         label: "Frontend",
@@ -70,7 +70,7 @@ export const resumeFr: ResumeData = {
     name: "Simon Haïoun-Viet",
     role: "Senior Fullstack Developer · Product Engineer",
     summary:
-      "10 ans de développement web en TypeScript. Chez Crew (YC S21) : API, IA et front. Avant : Welcome to the Jungle, Tech Lead chez Hawk.",
+      "Développeur TypeScript depuis plus de 10 ans, à l’aise sur toute la stack et particulièrement attaché à l’approche produit. J’intègre l’IA dans les produits comme dans mon workflow de dev.",
   },
   experience: {
     title: "Expérience",
@@ -83,12 +83,13 @@ export const resumeFr: ResumeData = {
           "Startup <strong>YC-backed (S21)</strong>, CRM pour recruteurs. Équipe de 3.",
         achievements: [
           "API Node.js/Fastify en TypeScript créée from scratch, traitements asynchrones événementiels (Pub/Sub)",
-          "Recherche sémantique pgvector avec streaming SSE, jusqu’à 100k candidats par client ; notetaker IA qui fait gagner ~30 min par call",
-          "Développement de toutes les nouvelles features front (Next.js 15)",
+          "Recherche sémantique pgvector utilisée chaque jour par les recruteurs, jusqu’à 100k candidats par client, résultats streamés en SSE",
+          "Notetaker IA qui remplit le CRM après chaque call : ~30 min gagnées",
+          "Features portées de l’interview utilisateur jusqu’à la mise en prod",
           "Infra GCP en Terraform, observabilité Datadog",
         ],
         stack:
-          "Node.js, TypeScript, Fastify, PostgreSQL, GCP, Next.js, Claude Code",
+          "Node.js, TypeScript, Fastify, PostgreSQL, Next.js, Claude Code",
       },
       {
         role: "Frontend Developer",
@@ -97,31 +98,31 @@ export const resumeFr: ResumeData = {
         description:
           "Job board leader en France, <strong>2M+ visiteurs/mois</strong>.",
         achievements: [
-          "Refonte homepage et page offre ; contributions à Welcome UI",
+          "Refonte de la homepage et de la page offre, pages à forte audience",
+          "Contributions au design system Welcome UI ; DX (hot reload, Docker)",
         ],
         stack: "React, TypeScript, GraphQL, Docker",
       },
       {
-        role: "Frontend Developer → Tech Lead",
+        role: "Frontend Developer / Tech Lead",
         company: "Hawk",
         period: "Fév. 2017 - Mai 2023",
         description:
-          "Adtech (DSP). <strong>Tech Lead</strong> de l’équipe front (6 devs) de 2021 à 2023.",
+          "Adtech (DSP). Évolution vers <strong>Tech Lead</strong> en 2021 (équipe de 6&nbsp;devs).",
         achievements: [
-          "Migration AngularJS → Angular 2+, code reviews, tests, mentoring",
+          "Migration AngularJS vers Angular 2+, code reviews, tests, mentoring",
           "App React from scratch pour la création de créatives publicitaires",
-          "APIs Node.js métier, modélisation et migrations PostgreSQL",
-          "Infra AWS en Terraform (EC2/ALB, Lambda, S3, CloudFront)",
+          "APIs Node.js et modélisation PostgreSQL ; infra AWS en Terraform",
         ],
         stack:
-          "React, Node.js, TypeScript, PostgreSQL, AWS, Terraform, Angular",
+          "React, Node.js, TypeScript, PostgreSQL, AWS, Terraform",
       },
       {
         role: "Fullstack Developer",
         company: "CGI",
         period: "Fév. 2015 - Fév. 2017",
         description:
-          "Conseil grands comptes : EDF, SNCF Réseau, Notaires de France.",
+          "Conseil grands comptes : EDF, SNCF Réseau, Notaires de France.",
         achievements: [],
         stack: "Java, Spring, PHP, Symfony, AngularJS",
       },
@@ -135,7 +136,7 @@ export const resumeFr: ResumeData = {
         url: "https://lovelist.fr",
         period: "2026",
         description:
-          "App de listes de cadeaux AI-native, créée et opérée seul : <strong>500&nbsp;inscrits</strong>, 400+&nbsp;listes. Scraper Python et suggestions de cadeaux par IA.",
+          "App de listes de cadeaux, créée et opérée seul : <strong>500&nbsp;inscrits</strong>, 400+&nbsp;listes. Scraper Python et suggestions de cadeaux par IA.",
         stack: "Next.js, Supabase, PostgreSQL, Python, Jev, Claude Code",
       },
     ],
