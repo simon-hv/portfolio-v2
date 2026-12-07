@@ -30,7 +30,7 @@ export const resumeEn: ResumeData = {
       },
       {
         label: "AI",
-        items: ["LLM", "RAG", "pgvector", "Mastra", "AI SDK"],
+        items: ["LLM/RAG", "pgvector", "Mastra", "AI SDK", "Claude Code"],
       },
       {
         label: "Frontend",
@@ -68,9 +68,9 @@ export const resumeEn: ResumeData = {
   },
   header: {
     name: "Simon Haïoun-Viet",
-    role: "Senior Fullstack Developer · Product Engineer",
+    role: "Product Engineer · Senior Fullstack Developer",
     summary:
-      "TypeScript developer for 10+ years, comfortable across the whole stack, with a strong product mindset. I build AI into products and into my dev workflow.",
+      "Fullstack TypeScript developer with a strong product focus. I build AI into what I make and into my daily dev work. Available now.",
   },
   experience: {
     title: "Experience",
@@ -82,11 +82,11 @@ export const resumeEn: ResumeData = {
         description:
           "<strong>YC-backed startup (S21)</strong>, CRM for recruiters. Team of 3.",
         achievements: [
-          "Built the Node.js/Fastify API from scratch in TypeScript, with event-driven async processing (Pub/Sub)",
-          "Semantic search on pgvector used daily by recruiters, up to 100k candidates per client, with results streamed over SSE",
+          "Fastify API built from scratch, now powering all AI features",
+          "Semantic search (pgvector) used daily by recruiters to source candidates, up to 100k per client",
           "AI notetaker that fills the CRM after each call: ~30 min saved",
-          "Owned features from user interviews all the way to production",
-          "GCP infra in Terraform, Datadog observability",
+          "AI enrichment workflows that keep the CRM up to date",
+          "Owned features end-to-end, from user interviews to production",
         ],
         stack:
           "Node.js, TypeScript, Fastify, PostgreSQL, Next.js, Claude Code",
@@ -98,8 +98,8 @@ export const resumeEn: ResumeData = {
         description:
           "Leading job board in France, <strong>2M+ visitors/month</strong>.",
         achievements: [
-          "Redesigned the homepage and the job page, both high-traffic pages",
-          "Welcome UI design system contributions; DX (hot reload, Docker)",
+          "Redesigned the job page, the site’s most visited, and the homepage",
+          "Welcome UI design system; DX: hot reload over 20 s faster",
         ],
         stack: "React, TypeScript, GraphQL, Docker",
       },
@@ -108,21 +108,22 @@ export const resumeEn: ResumeData = {
         company: "Hawk",
         period: "Feb 2017 - May 2023",
         description:
-          "Adtech (DSP). Promoted to <strong>Tech Lead</strong> in 2021 (team of 6&nbsp;devs).",
+          "Adtech (DSP), 500k&nbsp;bid requests/s. Promoted to <strong>Tech Lead</strong> in 2021.",
         achievements: [
-          "AngularJS to Angular 2+ migration, code reviews, testing, mentoring",
-          "React app built from scratch for creating ad creatives",
-          "Node.js APIs and PostgreSQL data modeling; AWS infra in Terraform",
+          "Led the platform migration from AngularJS to Angular 2+",
+          "Led a team of 6: code review standards, testing strategy, mentoring",
+          "React app built from scratch, used by advertisers to manage their ads",
+          "Node.js / PostgreSQL APIs for new features",
         ],
         stack:
-          "React, Node.js, TypeScript, PostgreSQL, AWS, Terraform",
+          "Angular, React, Node.js, TypeScript, PostgreSQL, AWS",
       },
       {
         role: "Fullstack Developer",
         company: "CGI",
         period: "Feb 2015 - Feb 2017",
         description:
-          "Consulting for major clients: EDF, SNCF Réseau, French Notaries.",
+          "EDF customer portal, SNCF Réseau intranet, French Notaries website.",
         achievements: [],
         stack: "Java, Spring, PHP, Symfony, AngularJS",
       },
@@ -136,7 +137,7 @@ export const resumeEn: ResumeData = {
         url: "https://lovelist.fr",
         period: "2026",
         description:
-          "Gift-list app I built and run on my own: <strong>500&nbsp;sign-ups</strong>, 400+&nbsp;lists. Python scraper and AI gift suggestions.",
+          "Gift-list app I built and run on my own: <strong>500&nbsp;sign-ups</strong>, 400+&nbsp;lists. Python scraper and AI gift suggestions (Jev model).",
         stack: "Next.js, Supabase, PostgreSQL, Python, Jev, Claude Code",
       },
     ],

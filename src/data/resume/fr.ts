@@ -30,7 +30,7 @@ export const resumeFr: ResumeData = {
       },
       {
         label: "IA",
-        items: ["LLM", "RAG", "pgvector", "Mastra", "AI SDK"],
+        items: ["LLM/RAG", "pgvector", "Mastra", "AI SDK", "Claude Code"],
       },
       {
         label: "Frontend",
@@ -68,9 +68,9 @@ export const resumeFr: ResumeData = {
   },
   header: {
     name: "Simon Haïoun-Viet",
-    role: "Senior Fullstack Developer · Product Engineer",
+    role: "Product Engineer · Senior Fullstack Developer",
     summary:
-      "Développeur TypeScript depuis plus de 10 ans, à l’aise sur toute la stack et particulièrement attaché à l’approche produit. J’intègre l’IA dans les produits comme dans mon workflow de dev.",
+      "Développeur Fullstack TypeScript très attaché au produit. J’intègre l’IA dans ce que je construis comme dans mon quotidien de dev. Disponible immédiatement.",
   },
   experience: {
     title: "Expérience",
@@ -82,11 +82,11 @@ export const resumeFr: ResumeData = {
         description:
           "Startup <strong>YC-backed (S21)</strong>, CRM pour recruteurs. Équipe de 3.",
         achievements: [
-          "API Node.js/Fastify en TypeScript créée from scratch, traitements asynchrones événementiels (Pub/Sub)",
-          "Recherche sémantique pgvector utilisée chaque jour par les recruteurs, jusqu’à 100k candidats par client, résultats streamés en SSE",
+          "API Fastify créée from scratch, socle des features IA du produit",
+          "Recherche sémantique (pgvector) utilisée chaque jour par les recruteurs pour sourcer, jusqu’à 100k candidats par client",
           "Notetaker IA qui remplit le CRM après chaque call : ~30 min gagnées",
-          "Features portées de l’interview utilisateur jusqu’à la mise en prod",
-          "Infra GCP en Terraform, observabilité Datadog",
+          "Workflows d’enrichissement IA qui tiennent le CRM à jour",
+          "Features portées de bout en bout, de l’interview utilisateur à la prod",
         ],
         stack:
           "Node.js, TypeScript, Fastify, PostgreSQL, Next.js, Claude Code",
@@ -98,8 +98,8 @@ export const resumeFr: ResumeData = {
         description:
           "Job board leader en France, <strong>2M+ visiteurs/mois</strong>.",
         achievements: [
-          "Refonte de la homepage et de la page offre, pages à forte audience",
-          "Contributions au design system Welcome UI ; DX (hot reload, Docker)",
+          "Refonte de la page offre, la plus visitée du site, et de la homepage",
+          "Design system Welcome UI ; DX : hot reload accéléré de plus de 20 s",
         ],
         stack: "React, TypeScript, GraphQL, Docker",
       },
@@ -108,21 +108,22 @@ export const resumeFr: ResumeData = {
         company: "Hawk",
         period: "Fév. 2017 - Mai 2023",
         description:
-          "Adtech (DSP). Évolution vers <strong>Tech Lead</strong> en 2021 (équipe de 6&nbsp;devs).",
+          "Adtech (DSP), 500k&nbsp;enchères/s. Évolution vers <strong>Tech Lead</strong> en 2021.",
         achievements: [
-          "Migration AngularJS vers Angular 2+, code reviews, tests, mentoring",
-          "App React from scratch pour la création de créatives publicitaires",
-          "APIs Node.js et modélisation PostgreSQL ; infra AWS en Terraform",
+          "Pilotage de la migration de la plateforme d’AngularJS vers Angular 2+",
+          "Lead d’une équipe de 6 : code reviews, stratégie de tests, mentoring",
+          "App React utilisée par les annonceurs pour gérer leurs publicités",
+          "APIs Node.js / PostgreSQL pour les nouvelles features",
         ],
         stack:
-          "React, Node.js, TypeScript, PostgreSQL, AWS, Terraform",
+          "Angular, React, Node.js, TypeScript, PostgreSQL, AWS",
       },
       {
         role: "Fullstack Developer",
         company: "CGI",
         period: "Fév. 2015 - Fév. 2017",
         description:
-          "Conseil grands comptes : EDF, SNCF Réseau, Notaires de France.",
+          "Portail client EDF, intranet SNCF Réseau, site des Notaires de France.",
         achievements: [],
         stack: "Java, Spring, PHP, Symfony, AngularJS",
       },
@@ -136,7 +137,7 @@ export const resumeFr: ResumeData = {
         url: "https://lovelist.fr",
         period: "2026",
         description:
-          "App de listes de cadeaux, créée et opérée seul : <strong>500&nbsp;inscrits</strong>, 400+&nbsp;listes. Scraper Python et suggestions de cadeaux par IA.",
+          "App de listes de cadeaux, créée et opérée seul : <strong>500&nbsp;inscrits</strong>, 400+&nbsp;listes. Scraper Python et suggestions par IA (modèle Jev).",
         stack: "Next.js, Supabase, PostgreSQL, Python, Jev, Claude Code",
       },
     ],
