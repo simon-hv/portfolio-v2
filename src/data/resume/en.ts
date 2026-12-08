@@ -30,7 +30,7 @@ export const resumeEn: ResumeData = {
       },
       {
         label: "AI",
-        items: ["LLM/RAG", "pgvector", "Mastra", "AI SDK", "Claude Code"],
+        items: ["LLM/RAG", "pgvector", "Mastra", "AI SDK", "Langfuse"],
       },
       {
         label: "Frontend",
@@ -138,7 +138,7 @@ export const resumeEn: ResumeData = {
         period: "2026",
         description:
           "Gift-list app I built and run on my own: <strong>500&nbsp;sign-ups</strong>, 400+&nbsp;lists. Python scraper and AI gift suggestions (Jev model).",
-        stack: "Next.js, Supabase, PostgreSQL, Python, Jev, Claude Code",
+        stack: "Next.js, Supabase, Python, Jev, Langfuse, Claude Code",
       },
     ],
   },

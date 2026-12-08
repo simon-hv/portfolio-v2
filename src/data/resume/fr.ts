@@ -30,7 +30,7 @@ export const resumeFr: ResumeData = {
       },
       {
         label: "IA",
-        items: ["LLM/RAG", "pgvector", "Mastra", "AI SDK", "Claude Code"],
+        items: ["LLM/RAG", "pgvector", "Mastra", "AI SDK", "Langfuse"],
       },
       {
         label: "Frontend",
@@ -138,7 +138,7 @@ export const resumeFr: ResumeData = {
         period: "2026",
         description:
           "App de listes de cadeaux, créée et opérée seul : <strong>500&nbsp;inscrits</strong>, 400+&nbsp;listes. Scraper Python et suggestions par IA (modèle Jev).",
-        stack: "Next.js, Supabase, PostgreSQL, Python, Jev, Claude Code",
+        stack: "Next.js, Supabase, Python, Jev, Langfuse, Claude Code",
       },
     ],
   },
