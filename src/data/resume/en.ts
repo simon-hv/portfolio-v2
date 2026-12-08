@@ -137,7 +137,7 @@ export const resumeEn: ResumeData = {
         url: "https://lovelist.fr",
         period: "2026",
         description:
-          "Gift-list app I built and run on my own: <strong>500&nbsp;sign-ups</strong>, 400+&nbsp;lists. Python scraper and AI gift suggestions (Jev model).",
+          "Gift-list app: <strong>500&nbsp;sign-ups</strong>, 400+&nbsp;lists. Python scraper, AI gift suggestions and catalogue sorting (Jev), backed by evals.",
         stack: "Next.js, Supabase, Python, Jev, Langfuse, Claude Code",
       },
     ],
